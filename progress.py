@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a short progress page from a JSON file. Usage: progress.py state.json, or progress.py - to read it from standard input"""
+"""Render a short progress page from JSON. Usage: progress.py '{"title": ...}', progress.py state.json, or progress.py - for standard input"""
 import html
 import json
 import os
@@ -7,6 +7,7 @@ import re
 import sys
 import tempfile
 import time
+import unicodedata
 from pathlib import Path
 
 LABEL = {"done": "Listo", "doing": "En curso", "todo": "Pendiente", "blocked": "Bloqueado"}
@@ -37,7 +38,12 @@ html{--ok:#15803d;--go:#2563eb;color-scheme:light dark}
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
-    d = json.loads(sys.stdin.read() if sys.argv[1] == "-" else Path(sys.argv[1]).read_text())
+    arg = sys.argv[1]
+    if arg.lstrip().startswith("{"):
+        text = arg
+    else:
+        text = sys.stdin.read() if arg == "-" else Path(arg).read_text()
+    d = json.loads(text)
     steps, mode = d.get("steps") or [], d.get("mode")
     if mode not in MODE or not steps:
         sys.exit("error: 'mode' must be parallel or sequence, and 'steps' cannot be empty")
@@ -74,7 +80,8 @@ def main():
 
     chat = os.environ.get("ORCA_CHAT_SCRATCH_DIR")
     folder = Path(chat) if chat and os.access(chat, os.W_OK) else Path(tempfile.gettempdir())
-    slug = re.sub(r"[^a-z0-9]+", "-", str(d.get("title", "")).lower()).strip("-")[:40] or "progreso"
+    plain = unicodedata.normalize("NFKD", str(d.get("title", ""))).encode("ascii", "ignore").decode()
+    slug = re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")[:40] or "progreso"
     out = folder / f"progreso-{slug}-{time.time_ns() // 1_000_000 % 10**9}.html"
     out.write_text(page)
     if folder != Path(tempfile.gettempdir()):

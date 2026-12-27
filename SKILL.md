@@ -27,6 +27,7 @@ description: "Use before the first edit of a large or delicate code change: seve
 | Each step needs the previous one, the files are shared, or it is one hard problem | Sequence | This session, one delivery at a time |
 | Raster images: photos, illustrations, banners, mockups | Images, inside either mode | Codex, always: read `images.md` next to this file |
 
+- If the user asks for parallel, use it when the parts are independent. Otherwise, use sequence for parts so small that this session would finish them all in a few minutes: starting, merging and reviewing agents costs more than it saves.
 - When in doubt, use sequence. Mixed work is common: shared base in sequence, then the independent parts in parallel.
 - Tell the user the mode and the reason in one line.
 - If you were started as a worker for one part, do only that part: do not split it again and do not make a progress page.
@@ -36,17 +37,15 @@ description: "Use before the first edit of a large or delicate code change: seve
 Show the short progress page with the approved plan, after each delivery or merge, when something blocks, and at the end. Run this one command with your data, then do what it prints. Do not design the page yourself or replace it with a table.
 
 ```bash
-python3 ~/.claude/skills/large-change/progress.py - <<'EOF'
-{"title": "Tienda: inventario y facturas", "mode": "parallel", "reason": "No comparten archivos",
+python3 ~/.claude/skills/large-change/progress.py '{"title": "Tienda: inventario y facturas", "mode": "parallel", "reason": "No comparten archivos",
  "steps": [{"name": "Base común", "stage": "base", "status": "done", "who": "Opus", "note": "12 pruebas pasan"},
            {"name": "Inventario", "stage": "parts", "status": "doing", "who": "Sonnet"},
            {"name": "Unir y probar", "stage": "join", "status": "todo"}],
- "next": "Unir inventario", "needs_you": ""}
-EOF
+ "next": "Unir inventario", "needs_you": ""}'
 ```
 
 - `mode`: `parallel` or `sequence`. `status`: `done`, `doing`, `todo` or `blocked`. `stage` (parallel only): `base`, `parts`, `join` or `review`.
-- Write its texts in the user's language, in plain words. Mark `done` only what you checked.
+- Write its texts in the user's language, in plain words. Write an apostrophe inside them as `'\''`. Mark `done` only what you checked.
 
 ## 5. Build each delivery
 
