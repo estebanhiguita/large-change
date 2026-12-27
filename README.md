@@ -30,3 +30,7 @@ Claude Code loads it when a change is large enough. You can also call it with `/
 - The models for each role in `parallel.md` are a personal choice. Change them to suit you.
 - Labels on the progress page are in Spanish. They are in `LABEL`, `MODE`, `STAGES` and the page template in `progress.py`.
 - Without Orca, parallel work falls back to subagents and the progress page is written to a temporary file. Images need the Codex CLI, signed in.
+
+## License
+
+[MIT](LICENSE)
