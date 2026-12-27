@@ -1,6 +1,6 @@
 # Images with Codex
 
-Use Codex for every new or edited raster image. Diagrams, icons, logos already in SVG, charts and page layouts are made in code instead.
+Use Codex for every new or edited raster image. Diagrams, simple icons drawn in SVG, existing SVG logos, charts and page layouts are made in code instead.
 
 - One to three images, from the project folder:
 

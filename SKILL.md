@@ -30,7 +30,7 @@ description: "Use before the first edit of a large or delicate code change: seve
 - If the user asks for parallel, use it when the parts are independent. Otherwise, use sequence for parts so small that this session would finish them all in a few minutes: starting, merging and reviewing agents costs more than it saves.
 - When in doubt, use sequence. Mixed work is common: shared base in sequence, then the independent parts in parallel.
 - Tell the user the mode and the reason in one line.
-- If you were started as a worker for one part, do only that part: do not split it again and do not make a progress page.
+- If you were started as a worker for one part, do only that part: do not split it again and do not make a progress page. If you were started to lead the whole change from another chat, skip the page too and report progress to that chat.
 
 ## 4. Show progress
 
@@ -61,7 +61,7 @@ python3 ~/.claude/skills/large-change/progress.py '{"title": "Tienda: inventario
 - Format only the files you changed, and check `git diff --stat` for unrelated changes.
 - Run the full test suite once, not several copies in parallel. Then use the real thing: open the page, call the endpoint, run the command.
 - Check that behavior nobody asked to change still works.
-- For data, security, money, concurrency or public contracts, ask a fresh subagent to review the diff against the goal, without telling it your conclusion. Fix what it can reproduce.
+- For data, security, money, concurrency or public contracts, ask a fresh subagent to review the diff against the goal, without telling it your conclusion. Fix what it can reproduce, and have those fixes reviewed once more.
 
 ## 7. Close
 
